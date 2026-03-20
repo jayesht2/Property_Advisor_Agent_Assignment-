@@ -120,12 +120,12 @@ def split_documents(documents: list) -> list:
     # STRATEGY 1: RecursiveCharacterTextSplitter (DEFAULT)
     # Splits by paragraphs -> sentences -> words, keeping structure intact.
     # This is the most commonly used splitter and a great starting point.
-    text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=CHUNK_SIZE,
-        chunk_overlap=CHUNK_OVERLAP,
-        length_function=len,
-        separators=["\n\n", "\n", ". ", " ", ""],  # Split priority order
-    )
+    # text_splitter = RecursiveCharacterTextSplitter(
+    #    chunk_size=CHUNK_SIZE,
+    #    chunk_overlap=CHUNK_OVERLAP,
+    #    length_function=len,
+    #    separators=["\n\n", "\n", ". ", " ", ""],  # Split priority order
+    # )
 
     # STRATEGY 2: CharacterTextSplitter (simpler, less smart)
     # Uncomment below and comment out Strategy 1 to try it:
@@ -141,11 +141,11 @@ def split_documents(documents: list) -> list:
     # Better for LLMs since they process tokens, not characters.
     # Uncomment below to try it:
     #
-    # from langchain_text_splitters import TokenTextSplitter
-    # text_splitter = TokenTextSplitter(
-    #     chunk_size=200,       # 200 tokens per chunk
-    #     chunk_overlap=50,     # 50 token overlap
-    # )
+    from langchain_text_splitters import TokenTextSplitter
+    text_splitter = TokenTextSplitter(
+         chunk_size=250,       # 250 tokens per chunk
+         chunk_overlap=50,     # 50 token overlap
+     )
 
     # --------------------------------------------------------------------------
 
